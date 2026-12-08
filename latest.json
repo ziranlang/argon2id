@@ -1,0 +1,133 @@
+{
+  "assets": {
+    "files": {
+      "audit/README.md": "c8e4794aff166538af678bb5c3257514e372fe5d390c3405c2f7ef365728087f",
+      "audit/report.json": "d58010d234e4dda4fb99980fd1d949c6572a853212389aaa33b1398a8ff3ec54"
+    }
+  },
+  "bundle": {
+    "file": "bundle.tar",
+    "sha256": "81b31980e9856f025d57b7aebc659e11247789f0439789e1e46168b16f24992c"
+  },
+  "commit": "421ba25ba929e720754f4be9222c0cc485b502fd",
+  "dependencies": {
+    "ziran/bytes": {
+      "commit": "73311165a8d061c4857354412ca6fbd202df80a3",
+      "source": "sibling:bytes"
+    },
+    "ziran/host": {
+      "commit": "7d9cd1f37d4a03917ab46020bd0653f01ced53ca",
+      "source": "sibling:host"
+    },
+    "ziran/json": {
+      "commit": "994e8342f483ac3f313eaa4a70afc0a5cf4a9c17",
+      "source": "sibling:json"
+    }
+  },
+  "dirty": false,
+  "entries": {
+    "derive": {
+      "api": {
+        "entry": -1,
+        "functions": 20,
+        "modules": [
+          {
+            "exports": [
+              {
+                "name": "mergeObject",
+                "type": "(arg0: { [key: string]: unknown; }, arg1: { [key: string]: unknown; }) => { [key: string]: unknown; }"
+              },
+              {
+                "name": "copyObject",
+                "type": "(arg0: { [key: string]: unknown; }) => { [key: string]: unknown; }"
+              },
+              {
+                "name": "isObject",
+                "type": "(arg0: unknown) => boolean"
+              }
+            ],
+            "id": "../json/json.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "validBytes",
+                "type": "(arg0: Array<number>) => boolean"
+              }
+            ],
+            "id": "../bytes/array.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "concat",
+                "type": "(arg0: Array<string>) => string"
+              }
+            ],
+            "id": "../text/concat.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "decodeHex",
+                "type": "(arg0: string) => Array<number> | void"
+              },
+              {
+                "name": "isHex",
+                "type": "(arg0: string, arg1: number) => boolean"
+              },
+              {
+                "name": "encodeHex",
+                "type": "(arg0: Array<number>) => string"
+              }
+            ],
+            "id": "../bytes/hex.ts"
+          },
+          {
+            "exports": [
+              {
+                "name": "cancel",
+                "type": "(arg0: number) => { \"id\": number; \"state\": \"started\"; } | { \"state\": \"pending\"; } | { \"bytes\": Array<number>; \"state\": \"done\"; } | { \"state\": \"cancelled\"; } | { \"error\": string; \"state\": \"error\"; }"
+              },
+              {
+                "name": "poll",
+                "type": "(arg0: number) => { \"id\": number; \"state\": \"started\"; } | { \"state\": \"pending\"; } | { \"bytes\": Array<number>; \"state\": \"done\"; } | { \"state\": \"cancelled\"; } | { \"error\": string; \"state\": \"error\"; }"
+              },
+              {
+                "name": "start",
+                "type": "(arg0: Array<number>, arg1: Array<number>, arg2: { \"length\": number; \"lanes\": number; \"passes\": number; \"memoryKiB\": number; }) => { \"id\": number; \"state\": \"started\"; } | { \"state\": \"pending\"; } | { \"bytes\": Array<number>; \"state\": \"done\"; } | { \"state\": \"cancelled\"; } | { \"error\": string; \"state\": \"error\"; }"
+              }
+            ],
+            "id": "derive.ts"
+          }
+        ],
+        "services": [
+          "argon2id"
+        ],
+        "view": -1
+      },
+      "file": "derive.zx",
+      "interface": "derive.zx.d.ts",
+      "interface_sha256": "5598b6fea74a03aa75e377bb5b1193b48ec078d0819a8bb680eec8276bfbaedb",
+      "kind": "library",
+      "sha256": "2c033aa3501e406b7712c123278468f417ff0f1700341d44b8ecdbd4315660e6",
+      "source": "derive.ts"
+    }
+  },
+  "format": 1,
+  "hosts": {
+    "files": {
+      "openssl.c": "7bd41849e3bd72fcc81d33dcf95aa185e5b580aef2a48c3bedb3049e63127a00",
+      "service.json": "e22840e3a6778f890fc933d51cba15b72cdb9b30bd80ab4e8928ed4d2c46d514",
+      "web.ts": "9297b17f9cc44f2c6773591bce5bd54f240b7433d3bdf695cd5062260a32e12c"
+    },
+    "service": "service.json"
+  },
+  "name": "ziran/argon2id",
+  "toolchain": {
+    "commit": "729d38c37d32d2508a46aa01551d04629ce0c31f",
+    "compiler_sha256": "9e5a987985393a644c3b7581817c11b4aa3708e283c6c0fe6d95170ae169230a",
+    "repository": "ziran/tao",
+    "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
+  }
+}
