@@ -8,9 +8,9 @@
   "source_files": {
     "derive.ts": "797b2348ad08a16cb3cc78dd9f3042a02be2e10a3bb0c550ab2f44c55b03a88f",
     "openssl.c": "7bd41849e3bd72fcc81d33dcf95aa185e5b580aef2a48c3bedb3049e63127a00",
-    "web.ts": "9297b17f9cc44f2c6773591bce5bd54f240b7433d3bdf695cd5062260a32e12c",
     "service.json": "e22840e3a6778f890fc933d51cba15b72cdb9b30bd80ab4e8928ed4d2c46d514",
-    "zx-package.json": "3752676c12e38ce744508f043ab0a19046a91d14acaa31b82cfec46a83f57c6f"
+    "web.ts": "9297b17f9cc44f2c6773591bce5bd54f240b7433d3bdf695cd5062260a32e12c",
+    "zx-package.json": "2c0eadeb772697dbfd5aa2e28e71192d1fa819d4c4521a58ff6086fed77612f8"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -133,6 +133,24 @@
         "zx-package.json"
       ],
       "scope": "Reviewed exact package dependencies ziran/bytes against the Ziran cohort. The shared bytes C implementation retains lowercase hex output and unpadded base64url with canonical trailing-bit checks. All previously reviewed provider source hashes matched."
+    },
+    {
+      "reviewed_at": "2026-12-09",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "de9be027dd31b43fdb97a4c0d6bf3f6dbe7a3fb4",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared the package dependency targets ziran/bytes@71aa8c1, ziran/json@3e41139, ziran/host@e3b4f6b with Tao SDK 39b6b8b. Reviewed the Host additions that resolve explicit native service names through the embedding. The existing provider source hashes match the preceding review."
+    },
+    {
+      "reviewed_at": "2026-12-09",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "de9be027dd31b43fdb97a4c0d6bf3f6dbe7a3fb4",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Checked the peer versions ziran/bytes@346b36e1d0ea, ziran/host@3e9b517b8be8 against the corrected SDK declarations at adf393fc3769. Existing provider source hashes remain covered by their preceding reviews."
     }
   ]
 }
