@@ -2,21 +2,21 @@
   "assets": {
     "files": {
       "audit/README.md": "c8e4794aff166538af678bb5c3257514e372fe5d390c3405c2f7ef365728087f",
-      "audit/report.json": "9f3dbf7b72d8edd8947d87452462e2ca7d54b2613596cf764066fa327c5b41b8"
+      "audit/report.json": "2ecab90274b6ca84b89c9d21f30542fb697ba9da210372692cfeaf5d594f5927"
     }
   },
   "bundle": {
     "file": "bundle.tar",
-    "sha256": "582cbb6f1c986a1731ddfe9fa9b99c6f9ea79debb8e31b1ac91aebce0303662e"
+    "sha256": "dfe0292ac079ab1815b601044111bdb3784c50bfd56e9122ff511880749cb501"
   },
-  "commit": "c83b41222eedfe67907754c55997740ec00495bd",
+  "commit": "206980559c7c5b9654a5beddcd8bd46794c33d80",
   "dependencies": {
     "ziran/bytes": {
       "commit": "25e97214560bb32cd4a2d17e29b17e7a6a524a97",
       "source": "sibling:bytes"
     },
     "ziran/host": {
-      "commit": "824715902e286f220c243b5d70a6bc5e2616ec50",
+      "commit": "266c1f72836abb13d55dc711c30798beabb28dae",
       "source": "sibling:host"
     },
     "ziran/json": {
@@ -125,8 +125,8 @@
   },
   "name": "ziran/argon2id",
   "toolchain": {
-    "commit": "aef9041f9353835634a36c42168190ecd056345e",
-    "compiler_sha256": "cd222ddd855a3896efdc15aa8d1d76907661c46e3d86afd320bd7aacc804ba44",
+    "commit": "228c0359e4b04470554fd22543ed10c06c416f51",
+    "compiler_sha256": "92c603e3f1365203606878d9afd2947346f487a46ee66cd834b4427530241799",
     "repository": "ziran/tao",
     "ziran_sha256": "840363c61122ea2f83415205eb6d8d645bb4adc4c9b4e738528b6a0136156308"
   }
