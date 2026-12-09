@@ -10,7 +10,7 @@
     "openssl.c": "7bd41849e3bd72fcc81d33dcf95aa185e5b580aef2a48c3bedb3049e63127a00",
     "web.ts": "9297b17f9cc44f2c6773591bce5bd54f240b7433d3bdf695cd5062260a32e12c",
     "service.json": "e22840e3a6778f890fc933d51cba15b72cdb9b30bd80ab4e8928ed4d2c46d514",
-    "zx-package.json": "47d5a1f6bc41ff3bcd5f01993e4298f260caff4b7656eb44d15a8254f5fefb05"
+    "zx-package.json": "c863adb8e5aa5d780cf1cc5642b806619f74a9ce8495a19058b8f0e9d4d2ece3"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -106,6 +106,15 @@
         "zx-package.json"
       ],
       "scope": "Compared the fixed dependency revisions with the local Tao package cohort for ziran/bytes, ziran/host. Newly listed assets are the module source review and its report."
+    },
+    {
+      "reviewed_at": "2026-12-09",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "c83b41222eedfe67907754c55997740ec00495bd",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared the changed manifest pins against the exact registered Tao cohort commits for ziran/host. Other source fingerprints match the preceding review."
     }
   ]
 }
