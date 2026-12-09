@@ -10,7 +10,7 @@
     "openssl.c": "7bd41849e3bd72fcc81d33dcf95aa185e5b580aef2a48c3bedb3049e63127a00",
     "web.ts": "9297b17f9cc44f2c6773591bce5bd54f240b7433d3bdf695cd5062260a32e12c",
     "service.json": "e22840e3a6778f890fc933d51cba15b72cdb9b30bd80ab4e8928ed4d2c46d514",
-    "zx-package.json": "5bca02bd22310afe4b0d4ba8b2215d72e91048eddd8705ae1719f202c7b61180"
+    "zx-package.json": "f4cf7f477132a870a081a52014b6a9ed02b69d04e45faae74e19497fcc68fe8e"
   },
   "status": "reviewed-with-findings",
   "findings": [
