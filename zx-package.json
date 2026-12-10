@@ -9,18 +9,11 @@
     }
   },
   "dependencies": {
-    "ziran/bytes": "346b36e1d0ea9e659fd2537be66495a6a68784e1",
-    "ziran/json": "latest",
-    "ziran/host": "3e9b517b8be891b3f826fff16d326dacadeadf27"
+    "ziran/host": "3e9b517b8be891b3f826fff16d326dacadeadf27",
+    "ziran/crypto-module": "c7c2a9edd4b7ef086e4da6c8ab8536aa0280f783"
   },
   "hosts": {
-    "service": "service.json",
-    "include": [
-      "openssl.c"
-    ]
+    "native": "native.json"
   },
-  "assets": [
-    "audit/README.md",
-    "audit/report.json"
-  ]
+  "assets": ["audit/README.md", "audit/report.json"]
 }

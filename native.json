@@ -1,0 +1,16 @@
+{
+  "register": "zx_argon2id_register",
+  "dependencies": ["crypto"],
+  "native": {
+    "sources": ["openssl.c"],
+    "packages": ["libcrypto >= 3.2.0"]
+  },
+  "android": {
+    "sources": ["openssl.c"],
+    "packages": ["libcrypto >= 3.2.0"]
+  },
+  "web": {
+    "sources": ["openssl.c"],
+    "packages": ["openssl"]
+  }
+}

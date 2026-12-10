@@ -16,19 +16,15 @@ Inputs are bounded to a 511-byte password, an 8–64-byte salt, 16–64 output b
 The caller selects costs; the current Mesh backup requires exactly 65536 KiB,
 3 passes, 1 lane and 64 output bytes.
 
-Native and Android use an OpenSSL 3.2+ KDF on a private pthread. Runtime calls
-never wait for derivation; shutdown joins its own worker. Cancellation abandons
-the native computation, which finishes before the provider can accept more work.
-The browser uses pinned Noble hashes, yielding between short chunks and checking
-cancellation during progress. Neither provider has a weaker KDF fallback.
+Linux and Android run the OpenSSL 3.2+ KDF on a private pthread. Browser builds
+compile the same C provider to WebAssembly and run it in a dedicated worker.
+A cancelled request discards its result while the worker completes its cleanup.
+Each target clears temporary password and output buffers. The host ABI and guest
+runtime can retain copies of those values. Build targets link the provider when
+the ZX image uses its natives.
 
-Native password/output buffers and browser working arrays are cleared when no
-longer needed. The JSON boundary and guest runtime also hold strings or copies;
-this is not a guarantee of whole-process secret erasure or constant-time code.
-Providers are linked only when this module's service is imported.
-
-Provider contracts: [OpenSSL Argon2](https://docs.openssl.org/3.5/man7/EVP_KDF-ARGON2/)
-and [Noble hashes](https://github.com/paulmillr/noble-hashes). Android requires
+The module uses the [OpenSSL Argon2 KDF](https://docs.openssl.org/3.5/man7/EVP_KDF-ARGON2/).
+Android requires
 cross-compiled `libcrypto` metadata in `build/android-deps/<abi>/`; the existing
 `../mldsa44/prepare-android.sh` prepares the shared OpenSSL dependency for both
 optional providers, without adding either provider to an application's imports.
