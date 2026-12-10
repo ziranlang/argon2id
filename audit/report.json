@@ -9,7 +9,7 @@
     "derive.ts": "bc78e5f6f298d26642e6af948ad4583f36a2fbceace0e4adadcc5db1587a3dbe",
     "native.json": "52f1286ce6c8c1c32abbcbcb86c400a07ef4a09f14571b40cf0bf9bab987f732",
     "openssl.c": "c540aafdfe7516ceb97ed1aced75cc3cf6d1d47168adf2acbfe55561f2db2778",
-    "zx-package.json": "76cd605c19327287337fc8157e47d7d61616fe6331a9eb51e0ceb251372a3cb2"
+    "zx-package.json": "ef3e25d1a0c4e934a0b0c80fa72035c2e426539adb93addc1d64a1d77926f2ba"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -23,8 +23,8 @@
         "openssl.c",
         "native.json"
       ],
-      "evidence": "derive.ts:74 accepts salts of 8..64 bytes (integer(salt.length, 8, 64)), openssl.c decode() enforces the same 8-byte minimum for the salt field, and web.ts uses bytes(q.salt, 8, 64). RFC 9106 recommends a salt of at least 16 bytes for Argon2. The API deliberately allows shorter salts for constrained callers; callers can still pass 16-byte salts, so this is an API-surface decision rather than a defect.",
-      "recommendation": "Owner decision: keep the 8-byte floor documented, or raise the guest API minimum to 16 bytes in one deliberate change across all three providers."
+      "evidence": "The C create method in openssl.c configures salts of 8..64 bytes for the shared derivation job. RFC 9106 recommends at least 16 bytes, and callers can supply salts of that length.",
+      "recommendation": "Keep the minimum documented and raise it only as a deliberate API change for all providers."
     },
     {
       "id": "ARGON2ID-2",
@@ -62,7 +62,7 @@
         "openssl.c",
         "native.json"
       ],
-      "evidence": "All three providers bound memoryKiB to 8*lanes..65536 (64 MiB), passes to 1..10, memoryKiB*passes to 196608 (three full 64 MiB passes), lanes to 1..4 with the native threads parameter fixed at 1 (openssl.c:78), output length to 16..64 bytes, and password to 511 bytes (native buffer limit). The web provider passes maxmem 67108864 to match the 64 MiB cap. RFC 9106's recommended profiles (for example t=3, p=6, m=64 MiB) use more lanes than this API exposes; the bounds trade parallelism for predictable memory and runtime, which is a deliberate product decision.",
+      "evidence": "The shared C configuration accepts memoryKiB from 8*lanes through 65536, passes from 1 through 10, memoryKiB*passes through 196608, lanes from 1 through 4, and output lengths from 16 through 64. The create method configures a 511-byte password maximum and the compute method uses one OpenSSL thread. These bounds differ from the RFC 9106 recommended profiles.",
       "recommendation": "Keep the bounds documented; revisit only with an owner decision on target devices, since higher lanes or memory change runtime behavior."
     }
   ],
@@ -174,6 +174,15 @@
         "zx-package.json"
       ],
       "scope": "Aligned exact package peer versions to the integrated SDK graph. ziran/crypto-module@6e4bb006b6da."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "09316b7d5831e3cb309472d0cff59a116d0539b7",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Reviewed the exact Crypto dependency update to 74200ed70a687f5ce7c567012d3869219d892d1c. The native, Android and web descriptor entries still select the same derive_job.c, and the derive_job.c and derive_job.h hashes match the preceding Crypto version. The separate OpenSSL decryption entry does not change Argon2id parameters or job dispatch."
     }
   ]
 }

@@ -7,6 +7,11 @@ Tao 3cf0a05. Cancel marks a result discarded on each target. The job may
 keep running and keep its slot until worker completion. Mutable C and worker
 scratch copies are cleared along the normal completion paths.
 
+The December 10 dependency review advances Crypto to `74200ed`. The Crypto
+descriptor still selects the same derivation job source on native, Android
+and web. The Crypto update adds a separate OpenSSL decryption entry. The
+Argon2id runtime and its parameter and cancellation policies are unchanged.
+
 ## Earlier provider review
 
 An internal authored source review of this module, kept separate from tests,
