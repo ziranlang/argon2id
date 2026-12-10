@@ -9,7 +9,7 @@
     "derive.ts": "bc78e5f6f298d26642e6af948ad4583f36a2fbceace0e4adadcc5db1587a3dbe",
     "native.json": "52f1286ce6c8c1c32abbcbcb86c400a07ef4a09f14571b40cf0bf9bab987f732",
     "openssl.c": "c540aafdfe7516ceb97ed1aced75cc3cf6d1d47168adf2acbfe55561f2db2778",
-    "zx-package.json": "ef3e25d1a0c4e934a0b0c80fa72035c2e426539adb93addc1d64a1d77926f2ba"
+    "zx-package.json": "d8b497c2803b923439e2df7006ec1850def79a0c6bb445f61e9955d73053ce07"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -183,6 +183,15 @@
         "zx-package.json"
       ],
       "scope": "Reviewed the exact Crypto dependency update to 74200ed70a687f5ce7c567012d3869219d892d1c. The native, Android and web descriptor entries still select the same derive_job.c, and the derive_job.c and derive_job.h hashes match the preceding Crypto version. The separate OpenSSL decryption entry does not change Argon2id parameters or job dispatch."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "a03f54016e6744c1b60c7b3c4601594929300583",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared the manifest with the preceding review. The description is the only changed field. All other reviewed source fingerprints matched."
     }
   ]
 }

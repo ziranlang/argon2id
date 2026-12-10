@@ -88,3 +88,6 @@ SDK cohort. The existing provider source hashes match the preceding review.
 
 The declaration refresh advances the peer manifest pins for
 ziran/bytes@346b36e1d0ea, ziran/host@3e9b517b8be8.
+
+The manifest follow-up at `a03f54016e67` verified the description edit.
+All other manifest fields and reviewed source fingerprints matched.
