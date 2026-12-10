@@ -1,5 +1,14 @@
 # Argon2id source security audit
 
+Source follow-up at `4287887`. Reviewed the shared C typed request, version
+0x13 OpenSSL Argon2id parameters, early cleansing request, and limits.
+Reviewed the shared crypto derivation state machine and browser worker at
+Tao 3cf0a05. Cancel marks a result discarded on each target. The job may
+keep running and keep its slot until worker completion. Mutable C and worker
+scratch copies are cleared along the normal completion paths.
+
+## Earlier provider review
+
 An internal authored source review of this module, kept separate from tests,
 benchmarks and self-reporting. It records what was reviewed, the findings with
 line and run evidence, and the limits of the review. This is not an external

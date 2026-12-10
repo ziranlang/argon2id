@@ -3,14 +3,13 @@
   "module": "argon2id",
   "audit_kind": "source-review",
   "reviewer": "Codex-assisted internal review",
-  "reviewed_at": "2026-12-08",
+  "reviewed_at": "2026-12-09",
   "source_commit": "f653c1d4e4f4edb18b0c09a02b15b8ca43cbd5d6",
   "source_files": {
-    "derive.ts": "797b2348ad08a16cb3cc78dd9f3042a02be2e10a3bb0c550ab2f44c55b03a88f",
-    "openssl.c": "7bd41849e3bd72fcc81d33dcf95aa185e5b580aef2a48c3bedb3049e63127a00",
-    "service.json": "e22840e3a6778f890fc933d51cba15b72cdb9b30bd80ab4e8928ed4d2c46d514",
-    "web.ts": "9297b17f9cc44f2c6773591bce5bd54f240b7433d3bdf695cd5062260a32e12c",
-    "zx-package.json": "2c0eadeb772697dbfd5aa2e28e71192d1fa819d4c4521a58ff6086fed77612f8"
+    "derive.ts": "bc78e5f6f298d26642e6af948ad4583f36a2fbceace0e4adadcc5db1587a3dbe",
+    "native.json": "52f1286ce6c8c1c32abbcbcb86c400a07ef4a09f14571b40cf0bf9bab987f732",
+    "openssl.c": "c540aafdfe7516ceb97ed1aced75cc3cf6d1d47168adf2acbfe55561f2db2778",
+    "zx-package.json": "76cd605c19327287337fc8157e47d7d61616fe6331a9eb51e0ceb251372a3cb2"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -22,7 +21,7 @@
       "files": [
         "derive.ts",
         "openssl.c",
-        "web.ts"
+        "native.json"
       ],
       "evidence": "derive.ts:74 accepts salts of 8..64 bytes (integer(salt.length, 8, 64)), openssl.c decode() enforces the same 8-byte minimum for the salt field, and web.ts uses bytes(q.salt, 8, 64). RFC 9106 recommends a salt of at least 16 bytes for Argon2. The API deliberately allows shorter salts for constrained callers; callers can still pass 16-byte salts, so this is an API-surface decision rather than a defect.",
       "recommendation": "Owner decision: keep the 8-byte floor documented, or raise the guest API minimum to 16 bytes in one deliberate change across all three providers."
@@ -31,25 +30,26 @@
       "id": "ARGON2ID-2",
       "severity": "low",
       "status": "accepted",
-      "title": "Cancel semantics diverge between the native and browser providers",
+      "title": "A cancelled job can retain the derivation slot",
       "files": [
+        "derive.ts",
         "openssl.c",
-        "web.ts"
+        "native.json"
       ],
-      "evidence": "The native provider runs the KDF to completion in its worker thread and only discards the output afterwards (openssl.c derive(): EVP_KDF_derive completes, then a cancelled flag cleanses the output; poll/cancel observe state under the mutex). The browser provider aborts the derivation at the next asyncTick via onProgress throwing once cancelled (web.ts: onProgress checks current.cancelled, argon2idAsync asyncTick: 8). Both are safe and neither blocks the runtime; a cancelled native derivation still consumes the full memory/time work factor while the browser one stops early.",
-      "recommendation": "Documented divergence; keep start/poll/cancel never waiting and treat completion timing as provider-specific. Matches MLDSA44-1/OQS-2 style provider differences that shared envelope code must not rely on."
+      "evidence": "Both paths delegate cancellation to the shared crypto job. The caller gets cancelled and cannot poll the result. The compute worker may keep running, and an immediate start can return busy until it completes.",
+      "recommendation": "Treat cancellation as discarding the result. Retry after the active computation has retired if another derivation is needed."
     },
     {
       "id": "ARGON2ID-3",
       "severity": "low",
       "status": "accepted",
-      "title": "Derived key material persists as a hex string until it is polled and collected",
+      "title": "Derived bytes remain in runtime-managed arrays",
       "files": [
-        "web.ts",
+        "derive.ts",
         "openssl.c",
-        "derive.ts"
+        "native.json"
       ],
-      "evidence": "The browser provider stores the completed derivation as job.result containing the hex string and keeps it until poll() returns the result (job = undefined) or dispose(); the native provider cleanses its hex scratch buffer immediately after JSON encoding (openssl.c:184-193) but the encoded runtime string and the guest-side hex copy persist until garbage collection; derive.ts decodeHex produces the guest bytes array from that hex. Password and salt buffers are wiped in finally blocks on both providers.",
+      "evidence": "The shared job clears mutable inputs and output buffers at retirement. Input arrays and a successful polled output are still accessible to the caller until released by the runtime.",
       "recommendation": "Documented runtime limitation; poll promptly after completion and keep long-lived derived keys in guest arrays. Matches ED25519-1/MLDSA44-2/OQS-3."
     },
     {
@@ -60,7 +60,7 @@
       "files": [
         "derive.ts",
         "openssl.c",
-        "web.ts"
+        "native.json"
       ],
       "evidence": "All three providers bound memoryKiB to 8*lanes..65536 (64 MiB), passes to 1..10, memoryKiB*passes to 196608 (three full 64 MiB passes), lanes to 1..4 with the native threads parameter fixed at 1 (openssl.c:78), output length to 16..64 bytes, and password to 511 bytes (native buffer limit). The web provider passes maxmem 67108864 to match the 64 MiB cap. RFC 9106's recommended profiles (for example t=3, p=6, m=64 MiB) use more lanes than this API exposes; the bounds trade parallelism for predictable memory and runtime, which is a deliberate product decision.",
       "recommendation": "Keep the bounds documented; revisit only with an owner decision on target devices, since higher lanes or memory change runtime behavior."
@@ -151,6 +151,29 @@
         "zx-package.json"
       ],
       "scope": "Checked the peer versions ziran/bytes@346b36e1d0ea, ziran/host@3e9b517b8be8 against the corrected SDK declarations at adf393fc3769. Existing provider source hashes remain covered by their preceding reviews."
+    },
+    {
+      "reviewed_at": "2026-12-09",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "428788773c5a7020a5940c1aa77c743e4a7632c6",
+      "files": [
+        "derive.ts",
+        "native.json",
+        "openssl.c",
+        "service.json",
+        "web.ts",
+        "zx-package.json"
+      ],
+      "scope": "Reviewed the shared C typed request, version 0x13 OpenSSL Argon2id parameters, early cleansing request, and limits. Reviewed the shared crypto derivation state machine and browser worker at Tao 3cf0a05. Cancel marks a result discarded on each target. The job may keep running and keep its slot until worker completion. Mutable C and worker scratch copies are cleared along the normal completion paths."
+    },
+    {
+      "reviewed_at": "2026-12-09",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "428788773c5a7020a5940c1aa77c743e4a7632c6",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Aligned exact package peer versions to the integrated SDK graph. ziran/crypto-module@6e4bb006b6da."
     }
   ]
 }
