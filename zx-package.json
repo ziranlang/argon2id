@@ -9,7 +9,7 @@
     }
   },
   "dependencies": {
-    "ziran/crypto": "fa09eff5d578bd1272a8c1c8fb02b50220d2bb13"
+    "ziran/crypto": "e62db9c6b3e4da41f348b5f020dd669979973a39"
   },
   "hosts": {
     "native": "native.json"
