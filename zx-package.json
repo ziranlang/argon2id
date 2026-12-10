@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "ziran/argon2id",
-  "description": "Generic Tao argon2id module for portable ZX applications.",
+  "description": "Argon2id password hashing and key derivation.",
   "entries": {
     "derive": {
       "source": "derive.ts",
