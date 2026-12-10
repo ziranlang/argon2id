@@ -9,7 +9,7 @@
     "derive.ts": "bc78e5f6f298d26642e6af948ad4583f36a2fbceace0e4adadcc5db1587a3dbe",
     "native.json": "52f1286ce6c8c1c32abbcbcb86c400a07ef4a09f14571b40cf0bf9bab987f732",
     "openssl.c": "c540aafdfe7516ceb97ed1aced75cc3cf6d1d47168adf2acbfe55561f2db2778",
-    "zx-package.json": "b85699bacb0a4a1865be22fc09a29eda457561c2f41c0542fda7a3c6b2247073"
+    "zx-package.json": "6e9ff22f4884dc3d7298db9f1f512f479a827f0983a3c037a5447bfcc07fa1da"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -210,6 +210,15 @@
         "zx-package.json"
       ],
       "scope": "Compared dependency changes with the prior review and checked each new exact commit against its canonical module checkout. All other manifest fields and reviewed source fingerprints matched."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "96f24bd8d32e73d2fd767669898a2294230c8af3",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Replaced the package dependency with the exact canonical ziran/crypto commit fa09eff. Existing provider interfaces and all C and TypeScript sources are unchanged."
     }
   ]
 }
