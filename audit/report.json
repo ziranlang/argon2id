@@ -9,7 +9,7 @@
     "derive.ts": "bc78e5f6f298d26642e6af948ad4583f36a2fbceace0e4adadcc5db1587a3dbe",
     "native.json": "52f1286ce6c8c1c32abbcbcb86c400a07ef4a09f14571b40cf0bf9bab987f732",
     "openssl.c": "c540aafdfe7516ceb97ed1aced75cc3cf6d1d47168adf2acbfe55561f2db2778",
-    "zx-package.json": "4dea93d0ecf20259b93cfdce1b1cf4d18edcb5bc7f7aff74e30e43570a6430e1"
+    "zx-package.json": "b85699bacb0a4a1865be22fc09a29eda457561c2f41c0542fda7a3c6b2247073"
   },
   "status": "reviewed-with-findings",
   "findings": [
@@ -197,6 +197,15 @@
       "reviewed_at": "2026-12-10",
       "reviewer": "Codex-assisted internal review",
       "source_commit": "94864e3ae056347e06ca6049092a7d52f118115d",
+      "files": [
+        "zx-package.json"
+      ],
+      "scope": "Compared dependency changes with the prior review and checked each new exact commit against its canonical module checkout. All other manifest fields and reviewed source fingerprints matched."
+    },
+    {
+      "reviewed_at": "2026-12-10",
+      "reviewer": "Codex-assisted internal review",
+      "source_commit": "63812e31be27cb5d15aaf8eb34d83934531e405a",
       "files": [
         "zx-package.json"
       ],
