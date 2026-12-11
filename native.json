@@ -5,6 +5,10 @@
     "sources": ["openssl.c"],
     "packages": ["libcrypto >= 3.2.0"]
   },
+  "windows": {
+    "sources": ["openssl.c"],
+    "packages": ["libcrypto >= 3.2.0"]
+  },
   "android": {
     "sources": ["openssl.c"],
     "packages": ["libcrypto >= 3.2.0"]
