@@ -1,6 +1,7 @@
 {
   "format": 1,
   "name": "ziran/argon2id",
+  "license": "BSD-3-Clause",
   "description": "Argon2id password hashing and key derivation.",
   "entries": {
     "derive": {
@@ -14,5 +15,5 @@
   "hosts": {
     "native": "native.json"
   },
-  "assets": ["audit/README.md", "audit/report.json"]
+  "assets": ["LICENSE", "audit/README.md", "audit/report.json"]
 }
