@@ -65,7 +65,7 @@ static ZxValue create(ZxRuntime *r, ZxValue self, const ZxValue *args, size_t co
   (void)args;
   (void)count;
   static const ZxDeriveMethod method = {
-      "_zx_argon2id_compute", 511, 8, 64, configuration, zx_argon2id_compute};
+      "_zx_argon2id_compute", 1024, 8, 64, configuration, zx_argon2id_compute};
   return zx_derive_methods(r, &method);
 }
 

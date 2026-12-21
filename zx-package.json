@@ -8,10 +8,15 @@
     "derive": {
       "source": "derive.ts",
       "kind": "library"
+    },
+    "password": {
+      "source": "password.c",
+      "kind": "library"
     }
   },
   "dependencies": {
-    "ziran/crypto": "c434f24a69c7367d21681fc9241e748db29a639f"
+    "ziran/crypto": "c434f24a69c7367d21681fc9241e748db29a639f",
+    "ziran/bytes": "088119b7cfea01cd8d94c22e28276c6c62181f70"
   },
   "hosts": {
     "native": "native.json"
