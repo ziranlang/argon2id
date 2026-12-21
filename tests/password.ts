@@ -33,6 +33,14 @@ async function main(): Promise<void> {
   check(encoded !== (await hash(password, options)), "fresh salt");
   check(password[0] === 112 && password[18] === 128, "caller retains bytes");
   print("HASH:" + encoded);
+  const profile = await hash(password, {
+    memoryKiB: 65536,
+    passes: 2,
+    lanes: 1,
+    length: 32
+  });
+  check(await verify(password, profile), "64 MiB interactive profile");
+  print("PROFILE:" + profile);
   const maximum = new Uint8Array(1024);
   maximum.fill(171);
   check(await verify(maximum, await hash(maximum, options)), "1024 bytes");

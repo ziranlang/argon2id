@@ -60,4 +60,5 @@ and [libsodium password API](https://doc.libsodium.org/password_hashing/default_
 
 Run `python3 modules/argon2id/tests/run.py` from the SDK checkout for actual ZX
 hash/verify tests and interoperability in both directions with installed
-libsodium. Test inputs are public synthetic bytes and use small explicit costs.
+libsodium. Test inputs are public synthetic bytes with small explicit costs and
+the 64 MiB, two-pass interactive profile used by existing consumers.

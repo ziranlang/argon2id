@@ -9,9 +9,9 @@ export interface Options {
 export declare function verify(
   arg0: Uint8Array | number[],
   arg1: string
-): Promise<unknown>;
+): Promise<boolean>;
 
 export declare function hash(
   arg0: Uint8Array | number[],
   arg1: Options
-): Promise<unknown>;
+): Promise<string>;
