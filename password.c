@@ -160,19 +160,19 @@ static void rejected(zx_value state, zx_value error) {
     zxv_call1(get(methods, "cancel"), id);
   }
   clean(state);
-  zxv_call1(get(get(state, "pending"), "reject"), error);
+  zxv_awaitable_settle(get(state, "result"), error, 1);
 }
 
-static zx_value rejected_callback(zx_value state, zx_value args) {
-  rejected(state, at(args, 0));
+static zx_value rejected_callback(zx_value state, zx_value error) {
+  rejected(state, error);
   return zxv_undefined();
 }
 
-static zx_value poll_guarded(zx_value state, zx_value args);
+static zx_value poll_guarded(zx_value state);
 
 static void schedule(zx_value state) {
-  zxv_method2(zxv_delay(zxv_number(10)), "then", zxv_bind(poll_guarded, state),
-              zxv_bind(rejected_callback, state));
+  zxv_awaitable_react(zxv_delay(zxv_number(10)), zxv_callback(poll_guarded),
+                      zxv_callback(rejected_callback), state);
 }
 
 static zx_value poll_once(zx_value state, zx_value args) {
@@ -199,12 +199,11 @@ static zx_value poll_once(zx_value state, zx_value args) {
   }
   wipe(bytes);
   clean(state);
-  zxv_call1(get(get(state, "pending"), "resolve"), output);
+  zxv_awaitable_settle(get(state, "result"), output, 0);
   return zxv_undefined();
 }
 
-static zx_value poll_guarded(zx_value state, zx_value args) {
-  (void)args;
+static zx_value poll_guarded(zx_value state) {
   zx_value outcome = zxv_protect(zxv_bind(poll_once, state));
   if (!zxv_truth(at(outcome, 0))) {
     rejected(state, at(outcome, 1));
@@ -278,14 +277,14 @@ static zx_value begin_inside(zx_value state, zx_value unused) {
 }
 
 static zx_value begin(zx_value verify, zx_value args) {
-  zx_value pending = zxv_promise_with_resolvers();
-  zx_value state = zxv_record("verify", verify, "args", args, "pending", pending);
+  zx_value result = zxv_awaitable_new();
+  zx_value state = zxv_record("verify", verify, "args", args, "result", result);
   zx_value outcome = zxv_protect(zxv_bind(begin_inside, state));
   if (!zxv_truth(at(outcome, 0))) {
     set(state, "args", zxv_undefined());
     rejected(state, at(outcome, 1));
   }
-  return get(pending, "promise");
+  return result;
 }
 
 static void zx_module_init(void) {
