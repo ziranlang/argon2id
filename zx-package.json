@@ -15,7 +15,7 @@
     }
   },
   "dependencies": {
-    "ziran/crypto": "743048fdb99212d783e1654e9c6311ef458f58c2",
+    "ziran/crypto": "be244e60318d5e6dde7998719ff55b9514898260",
     "ziran/bytes": "9b7c7953b69be9dec2ca61ce18f742d8ca7d3c02"
   },
   "hosts": {
